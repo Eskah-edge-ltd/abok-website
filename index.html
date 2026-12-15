@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Association of Bus Operators Kenya (ABOK)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        abokNavy: '#0F172A',
+                        abokBlue: '#1E3A8A',
+                        abokAccent: '#2563EB',
+                        abokGold: '#F59E0B',
+                        abokGreen: '#059669',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Lock viewport width firmly on all screens */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes slideDownNavbar {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-navbar {
+            animation: slideDownNavbar 0.3s cubic-bezier(0, 0, 0.2, 1) forwards;
+        }
+
+        /* Mobile Drawer */
+        #mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100dvh;
+            width: min(85vw, 340px);
+            z-index: 1001;
+            background: #ffffff;
+            overflow-y: auto;
+            will-change: transform;
+            visibility: hidden;
+            transform: translate3d(100%, 0, 0);
+            transition: transform 0.25s cubic-bezier(0, 0, 0.2, 1), visibility 0.25s ease;
+        }
+
+        #mobile-drawer.drawer-open {
+            transform: translate3d(0, 0, 0);
+            visibility: visible;
+        }
+
+        #mobile-drawer.drawer-closed {
+            transform: translate3d(100%, 0, 0);
+            visibility: hidden;
+        }
+
+        /* Backdrop Overlay */
+        #mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        #mobile-overlay.overlay-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Prevent background scrolling when menu is open */
+        body.menu-open {
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        /* Touch devices: remove sticky hover states */
+        @media (hover: none) and (pointer: coarse) {
+            * {
+                -webkit-tap-highlight-color: transparent;
+            }
+
+            .hover\:scale-105:hover,
+            .hover\:scale-110:hover,
+            .hover\:-translate-y-1:hover,
+            .hover\:-translate-y-2:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen w-full overflow-x-hidden">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm animate-navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between">
+            
+            <!-- Left-Aligned Brand Logo -->
+            <a href="#" onclick="showPage('home'); return false;" class="flex items-center shrink-0">
+                <img 
+                    src="Assets/Abok_Final_Logo2-removebg-preview (1).png" 
+                    alt="ABOK Logo" 
+                    class="h-14 sm:h-20 w-auto max-h-20 object-contain transition-transform duration-300 hover:scale-105">
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-base font-bold text-slate-700">
+                <button onclick="showPage('home')" class="nav-btn relative py-2 transition-all duration-300 hover:text-abokGreen hover:scale-110 transform inline-block active-nav group" data-page="home">
+                    Home
+                    <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-abokBlue transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                </button>
+                <button onclick="showPage('about')" class="nav-btn relative py-2 transition-all duration-300 hover:text-abokGreen hover:scale-110 transform inline-block group" data-page="about">
+                    About Us
+                    <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-abokBlue transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                </button>
+                <button onclick="showPage('members')" class="nav-btn relative py-2 transition-all duration-300 hover:text-abokGreen hover:scale-110 transform inline-block group" data-page="members">
+                    Members
+                    <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-abokBlue transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                </button>
+                <button onclick="showPage('contact')" class="nav-btn relative py-2 transition-all duration-300 hover:text-abokGreen hover:scale-110 transform inline-block group" data-page="contact">
+                    Contact
+                    <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-abokBlue transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
+                </button>
+            </nav>
+
+            <!-- Desktop Call To Action Button -->
+            <div class="hidden md:block">
+                <button onclick="showPage('contact')" class="bg-abokGreen hover:bg-blue-900 text-white px-6 lg:px-7 py-3.5 rounded-xl text-sm font-extrabold uppercase tracking-wider transition-all duration-300 shadow-lg shadow-blue-900/20 hover:scale-105 active:scale-95">
+                    Get In Touch
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 text-slate-800 hover:text-abokBlue transition-transform active:scale-90" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Overlay Backdrop (Placed outside <header> so fixed positioning works reliably) -->
+    <div id="mobile-overlay" class="md:hidden" aria-hidden="true"></div>
+
+    <!-- Mobile Side Drawer -->
+    <aside id="mobile-drawer" class="drawer-closed md:hidden shadow-2xl flex flex-col justify-between p-6" aria-hidden="true">
+        <div>
+            <!-- Drawer Header -->
+            <div class="flex items-center justify-between pb-6 border-b border-slate-100">
+                <span class="text-xs font-black uppercase tracking-widest text-abokBlue">Menu Navigation</span>
+                <button id="mobile-menu-close" type="button" class="p-2 text-slate-500 hover:text-slate-950 hover:bg-slate-100 rounded-full transition-colors" aria-label="Close menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Drawer Links -->
+            <nav class="flex flex-col gap-2 mt-6">
+                <button type="button" data-nav="home" class="mobile-nav-link text-left px-4 py-3 text-base font-bold text-slate-800 hover:bg-blue-50 hover:text-abokBlue rounded-xl transition-all">Home</button>
+                <button type="button" data-nav="about" class="mobile-nav-link text-left px-4 py-3 text-base font-bold text-slate-800 hover:bg-blue-50 hover:text-abokBlue rounded-xl transition-all">About Us</button>
+                <button type="button" data-nav="members" class="mobile-nav-link text-left px-4 py-3 text-base font-bold text-slate-800 hover:bg-blue-50 hover:text-abokBlue rounded-xl transition-all">Members</button>
+                <button type="button" data-nav="contact" class="mobile-nav-link text-left px-4 py-3 text-base font-bold text-slate-800 hover:bg-blue-50 hover:text-abokBlue rounded-xl transition-all">Contact</button>
+            </nav>
+        </div>
+
+        <!-- Drawer Action Footer -->
+        <div class="pt-6 border-t border-slate-100">
+            <button type="button" data-nav="contact" class="mobile-nav-link w-full bg-abokBlue hover:bg-blue-900 text-white py-3.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition shadow-md">
+                Get In Touch
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 w-full max-w-full overflow-x-hidden">
+        <!-- Your page sections go here -->
+    </main>
+
+    <script>
+        // Fallback showPage function if not already defined elsewhere in your app
+        if (typeof window.showPage !== 'function') {
+            window.showPage = function(pageId) {
+                console.log('Navigating to:', pageId);
+                // Add your section switching logic here
+            };
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const drawer = document.getElementById("mobile-drawer");
+            const overlay = document.getElementById("mobile-overlay");
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const closeBtn = document.getElementById("mobile-menu-close");
+            const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+            function openMenu() {
+                drawer.classList.remove("drawer-closed");
+                drawer.classList.add("drawer-open");
+                overlay.classList.add("overlay-open");
+                document.body.classList.add("menu-open");
+                menuBtn.setAttribute("aria-expanded", "true");
+                drawer.setAttribute("aria-hidden", "false");
+            }
+
+            function closeMenu() {
+                drawer.classList.remove("drawer-open");
+                drawer.classList.add("drawer-closed");
+                overlay.classList.remove("overlay-open");
+                document.body.classList.remove("menu-open");
+                menuBtn.setAttribute("aria-expanded", "false");
+                drawer.setAttribute("aria-hidden", "true");
+            }
+
+            menuBtn?.addEventListener("click", openMenu);
+            closeBtn?.addEventListener("click", closeMenu);
+            overlay?.addEventListener("click", closeMenu);
+
+            mobileNavLinks.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const targetPage = btn.getAttribute("data-nav");
+                    if (targetPage) showPage(targetPage);
+                    closeMenu();
+                });
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && drawer.classList.contains("drawer-open")) {
+                    closeMenu();
+                }
+            });
+
+            // Automatically close mobile drawer if resized to desktop width
+            window.addEventListener("resize", () => {
+                if (window.innerWidth >= 768 && drawer.classList.contains("drawer-open")) {
+                    closeMenu();
+                }
+            });
+        });
+    </script>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+<section id="page-home" class="page-view">
+        <!-- ========================================== -->
+<!-- HYBRID SPLIT-HERO SECTION WITH CONTAINERIZED IMAGE SLIDER -->
+<div class="relative bg-slate-50 text-slate-900 py-12 lg:py-8 border-b border-slate-200 overflow-hidden">
+    <!-- Soft Gradient Mesh Accents -->
+    <div class="absolute -top-24 -left-20 w-96 h-96 bg-blue-300/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-emerald-300/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- LEFT COLUMN: Permanent Headline & Corporate Copy -->
+            <div class="lg:col-span-6 space-y-6"> 
+                <!-- Pillar Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/80 border border-blue-200 text-abokBlue text-xs font-black uppercase tracking-widest">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> Structured Mass Public Transport
+                </div>
+                <!-- Headline -->
+                <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-950 leading-[1.1]">
+                    Transforming Urban Mobility Across 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 via-indigo-700 to-blue-900 block">
+                        Kenya's Capital.
+                    </span>
+                </h1>
+                <!-- Subheading -->
+                <p class="text-slate-600 text-base sm:text-lg font-normal leading-relaxed">
+                    The Association of Bus Operators Kenya (ABOK) coordinates registered high-capacity commuter operators across the Nairobi Central Business District (NCBD) and its environs, delivering structured, safe, and reliable passenger transit.
+                </p>
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <button onclick="showPage('about')" class="bg-abokBlue hover:bg-blue-900 text-white px-7 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-blue-900/15 hover:scale-105 active:scale-95">
+                        Explore Our Model
+                    </button>
+                    <button onclick="showPage('contact')" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 px-7 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-xs">
+                        Contact Secretariat
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Containerized Bus Showcase Slider -->
+            <div class="lg:col-span-6">
+                <div class="relative bg-white p-3 rounded-3xl border border-slate-200/90 shadow-2xl">
+                    
+                    <!-- Slider Viewport Window -->
+                    <div class="relative h-[380px] sm:h-[460px] w-full overflow-hidden rounded-2xl bg-slate-950">
+                        
+                        <!-- SLIDE 1: KBS -->
+                        <div class="hero-slide absolute inset-0 transition-all duration-700 opacity-100 scale-100 z-10 ease-in-out">
+                            <img src="Assets/Kbs/entering abus.jpg" alt="KBS Bus Boarding" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                            <div class="absolute bottom-0 inset-x-0 p-6 text-white space-y-1">
+                                <span class="px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest inline-block mb-1">KBS Fleet Operations</span>
+                                <h3 class="font-heading text-xl sm:text-2xl font-black">Structured Passenger Boarding</h3>
+                                <p class="text-xs text-slate-300">Safety-first commuter management at key NCBD corridors.</p>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE 2: City Shuttle -->
+                        <div class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 z-0 ease-in-out">
+                            <img src="Assets/Cityshuttle/Kariuki Ncba.jpeg" alt="City Shuttle Executive" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                            <div class="absolute bottom-0 inset-x-0 p-6 text-white space-y-1">
+                                <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-widest inline-block mb-1">City Shuttle</span>
+                                <h3 class="font-heading text-xl sm:text-2xl font-black">Institutional Fleet Partnerships</h3>
+                                <p class="text-xs text-slate-300">Modernized commuter services across high-density routes.</p>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE 3: Double M -->
+                        <div class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 z-0 ease-in-out">
+                            <img src="Assets/Double M/driver.jpg" alt="Double M Driver" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                            <div class="absolute bottom-0 inset-x-0 p-6 text-white space-y-1">
+                                <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-widest inline-block mb-1">Double M Direct</span>
+                                <h3 class="font-heading text-xl sm:text-2xl font-black">Professional Crew Standards</h3>
+                                <p class="text-xs text-slate-300">Trained personnel ensuring punctual daily schedules.</p>
+                            </div>
+                        </div>
+
+                        <!-- SLIDE 4: Citi Hoppa -->
+                        <div class="hero-slide absolute inset-0 transition-all duration-700 opacity-0 scale-105 z-0 ease-in-out">
+                            <img src="Assets/CityHoppa/Citi-Hopa-routes-in-Nairobi.jpg" alt="Citi Hoppa Routes" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+                            <div class="absolute bottom-0 inset-x-0 p-6 text-white space-y-1">
+                                <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest inline-block mb-1">Citi Hoppa</span>
+                                <h3 class="font-heading text-xl sm:text-2xl font-black">Wide Route Coverage</h3>
+                                <p class="text-xs text-slate-300">Connecting residential hubs directly with the capital center.</p>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Controls Overlay -->
+                        <button onclick="prevHeroSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-slate-900 flex items-center justify-center backdrop-blur-md shadow-md transition-all active:scale-90" aria-label="Previous Slide">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button onclick="nextHeroSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-slate-900 flex items-center justify-center backdrop-blur-md shadow-md transition-all active:scale-90" aria-label="Next Slide">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+
+                    </div>
+
+                    <!-- Slide Navigation Dots -->
+                    <div class="flex justify-center items-center gap-2 pt-3 pb-1">
+                        <button onclick="setHeroSlide(0)" class="hero-dot w-8 h-2 rounded-full bg-abokBlue transition-all duration-300"></button>
+                        <button onclick="setHeroSlide(1)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300"></button>
+                        <button onclick="setHeroSlide(2)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300"></button>
+                        <button onclick="setHeroSlide(3)" class="hero-dot w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300"></button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT SLIDER CONTROLLER -->
+<script>
+    let currentHeroIndex = 0;
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    const heroDots = document.querySelectorAll('.hero-dot');
+    let heroAutoplayTimer;
+
+    function renderHeroSlide(index) {
+        heroSlides.forEach((slide, i) => {
+            if (i === index) {
+                slide.classList.remove('opacity-0', 'scale-105', 'z-0');
+                slide.classList.add('opacity-100', 'scale-100', 'z-10');
+            } else {
+                slide.classList.remove('opacity-100', 'scale-100', 'z-10');
+                slide.classList.add('opacity-0', 'scale-105', 'z-0');
+            }
+        });
+
+        heroDots.forEach((dot, i) => {
+            if (i === index) {
+                dot.classList.remove('bg-slate-300', 'w-2');
+                dot.classList.add('bg-abokBlue', 'w-8');
+            } else {
+                dot.classList.remove('bg-abokBlue', 'w-8');
+                dot.classList.add('bg-slate-300', 'w-2');
+            }
+        });
+
+        currentHeroIndex = index;
+    }
+
+    function nextHeroSlide() {
+        let nextIndex = (currentHeroIndex + 1) % heroSlides.length;
+        renderHeroSlide(nextIndex);
+        resetHeroAutoplay();
+    }
+
+    function prevHeroSlide() {
+        let prevIndex = (currentHeroIndex - 1 + heroSlides.length) % heroSlides.length;
+        renderHeroSlide(prevIndex);
+        resetHeroAutoplay();
+    }
+
+    function setHeroSlide(index) {
+        renderHeroSlide(index);
+        resetHeroAutoplay();
+    }
+
+    function startHeroAutoplay() {
+        heroAutoplayTimer = setInterval(() => {
+            nextHeroSlide();
+        }, 4500);
+    }
+
+    function resetHeroAutoplay() {
+        clearInterval(heroAutoplayTimer);
+        startHeroAutoplay();
+    }
+
+    // Start Slider Autoplay
+    startHeroAutoplay();
+</script>
+
+<!-- Key Statistics Bar -->
+<div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="bg-abokNavy rounded-2xl p-4 sm:p-6 lg:p-8 text-white shadow-lg grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6 divide-x divide-slate-700 text-center">
+        <div class="px-1 sm:px-3 space-y-1">
+            <p class="font-heading text-xl sm:text-3xl lg:text-4xl font-extrabold text-abokGold">1,150+</p>
+            <p class="text-[9px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide leading-tight">High-Capacity Buses</p>
+        </div>
+        <div class="px-1 sm:px-3 space-y-1">
+            <p class="font-heading text-xl sm:text-3xl lg:text-4xl font-extrabold text-abokGreen">517,000+</p>
+            <p class="text-[9px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide leading-tight">Daily Passengers</p>
+        </div>
+        <div class="px-1 sm:px-3 space-y-1">
+            <p class="font-heading text-xl sm:text-3xl lg:text-4xl font-extrabold text-white">4,600+</p>
+            <p class="text-[9px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide leading-tight">Direct Jobs Created</p>
+        </div>
+    </div>
+</div>
+            <!-- About ABOK (Summary) -->
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-abokBlue">About ABOK</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-900">Transforming Mass Transit into an Organized, Corporate Sector</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        ABOK was formed to transition commuter transport from fragmented operations into structured, corporate entities. By leveraging franchise management models, route timetabling, and driver safety protocols, ABOK ensures seamless daily travel across key urban corridors.
+                    </p>
+                    <button onclick="showPage('about')" class="inline-flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-abokBlue hover:text-blue-900">
+                        Read Full History & Leadership →
+                    </button>
+                </div>
+                <div class="lg:col-span-5 bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="font-heading text-xl font-bold text-slate-900">Core Objectives</h3>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex gap-3"><span class="text-abokGreen font-bold">✓</span> Consolidate high-capacity operators under structured umbrellas.</li>
+                        <li class="flex gap-3"><span class="text-abokGreen font-bold">✓</span> Advocate for dedicated bus lanes and BRT infrastructure.</li>
+                        <li class="flex gap-3"><span class="text-abokGreen font-bold">✓</span> Enforce driver safety and fleet compliance standards.</li>
+                    </ul>
+                </div>
+            </div>
+
+      <!-- Why Choose ABOK Member Operators -->
+<div class="bg-slate-100 py-18 lg:py-14 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 space-y-12">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span class="text-xs font-black uppercase tracking-widest text-abokBlue">Key Operational Advantages</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
+                Why Choose ABOK Member Operators Across Town & CBD Routes
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                ABOK high-capacity fleets connect major residential suburban corridors directly to the Nairobi Central Business District (CBD) through structured, regulated, and safe transit routes.
+            </p>
+        </div>
+
+        <!-- 6-Grid Feature Cards detailing CBD & Route Benefits -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Card 1 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-abokBlue flex items-center justify-center font-black text-xl">01</div>
+                <h3 class="font-heading font-bold text-xl text-slate-900">Direct CBD Access & Designated Terminals</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Member operators enjoy licensed access to prime CBD dropping points and organized off-street terminals (e.g., Kencom, Ambassadours, & Bus Station), minimizing passenger walking distance to key offices and business centers.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-xl">02</div>
+                <h3 class="font-heading font-bold text-xl text-slate-900">High-Density Suburban Corridors</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Comprehensive coverage across all primary commuter arterial routes—including Thika Superhighway, Ngong Road, Jogoo Road, Mombasa Road, and Waiyaki Way—providing seamless town-to-suburb connections.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black text-xl">03</div>
+                <h3 class="font-heading font-bold text-xl text-slate-900">Scheduled Timetables & Express Trips</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Fixed departure schedules ensure buses leave terminals on time regardless of passenger count. Peak-hour non-stop express services bypass intermediate stops to get commuters to the CBD faster.
+                </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-xl">04</div>
+                <h3 class="font-heading font-bold text-xl text-slate-900">Standardized Fleet Safety & Audits</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    All high-capacity buses are equipped with certified speed limiters, undergo strict periodic maintenance checks, and are operated by professionally vetted drivers trained for urban traffic safety.
+                </p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-xl">05</div>
+                <h3 class="font-heading font-bold text-xl text-slate-900">Reduced Congestion & Lower Fares</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    High-capacity commuter buses replace dozens of smaller vehicles per trip, drastically reducing traffic jams leading into the CBD while maintaining affordable, predictable daily fares.
+                </p>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-black text-xl">06</div>
+                <h3 class="font-heading font-bold text-xl text-slate-900">Digital Fare Tech & Live Tracking</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Modern fleet integration supporting cashless mobile payments, onboard CCTV security, and GPS tracking for reliable real-time route management across all member buses.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Member Companies Preview -->
+<div class="max-w-7xl mx-auto px-6 space-y-10 py-12">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+        <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-abokBlue">Our Network</span>
+            <h2 class="font-heading text-3xl font-bold text-slate-900 mt-1">Founding Member Companies</h2>
+        </div>
+        <button onclick="showPage('members')" class="text-xs font-extrabold uppercase tracking-wider text-abokBlue hover:underline flex items-center gap-1 group">
+            View Detailed Profiles <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </button>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Company 1: KBS -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-4 hover:border-abokBlue hover:shadow-lg transition-all duration-300 group flex flex-col justify-between">
+            <div class="space-y-4">
+                <!-- Logo Container -->
+                <div class="h-16 w-full rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center group-hover:bg-blue-50/50 transition-colors">
+                    <img 
+                        src="Assets/Kbs/kbs logo.jpg" 
+                        alt="Kenya Bus Service Logo" 
+                        class="max-h-12 w-auto object-contain transition-transform group-hover:scale-105"
+                        onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'h-14 w-12 rounded-lg bg-slate-900 text-white font-black flex items-center justify-center text-sm\'>KBS</div>';"
+                    >
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-base text-slate-900">Kenya Bus Service Management</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">Pioneer high-capacity operator with extensive urban route coverage across major city arteries.</p>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-400">CBD Hub:</span>
+                <span class="font-extrabold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md">Kencom / Ambassador/Bus Station</span>
+            </div>
+        </div>
+
+        <!-- Company 2: Express Connections Ltd (Double M) -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-4 hover:border-abokBlue hover:shadow-lg transition-all duration-300 group flex flex-col justify-between">
+            <div class="space-y-4">
+                <!-- Logo Container -->
+                <div class="h-16 w-full rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center group-hover:bg-emerald-50/50 transition-colors">
+                    <img 
+                        src="Assets/Double M/DM Logo.jpg" 
+                        alt="Express Connections Ltd Logo" 
+                        class="max-h-12 w-auto object-contain transition-transform group-hover:scale-105"
+                        onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'h-12 w-12 rounded-lg bg-emerald-700 text-white font-black flex items-center justify-center text-sm\'>ECL</div>';"
+                    >
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-base text-slate-900">Express Connections Ltd</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">Operators of the iconic Double M fleet servicing high-density eastern and southern corridors.</p>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-400">CBD Hub:</span>
+                <span class="font-extrabold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md">Kencom / Ambassador/Bus Station</span>
+            </div>
+        </div>
+
+        <!-- Company 3: Citi Hoppa -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-4 hover:border-abokBlue hover:shadow-lg transition-all duration-300 group flex flex-col justify-between">
+            <div class="space-y-4">
+                <!-- Logo Container -->
+                <div class="h-16 w-full rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center group-hover:bg-indigo-50/50 transition-colors">
+                    <img 
+                        src="Assets/CityHoppa/CH-Logo.png" 
+                        alt="Citi Hoppa Logo" 
+                        class="max-h-12 w-auto object-contain transition-transform group-hover:scale-105"
+                        onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'h-12 w-12 rounded-lg bg-blue-800 text-white font-black flex items-center justify-center text-sm\'>CHL</div>';"
+                    >
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-base text-slate-900">City Hopper Ltd</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">Modern commuter fleet focused on punctuality, route expansion, and commuter safety.</p>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-400">CBD Hub:</span>
+                <span class="font-extrabold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md">Kencom / Ambassador/Bus Station</span>
+            </div>
+        </div>
+
+        <!-- Company 4: City Shuttle / Star Shuttle -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-4 hover:border-abokBlue hover:shadow-lg transition-all duration-300 group flex flex-col justify-between">
+            <div class="space-y-4">
+                <!-- Logo Container -->
+                <div class="h-16 w-full rounded-xl bg-slate-50 border border-slate-100 p-2 flex items-center justify-center group-hover:bg-amber-50/50 transition-colors">
+                    <img 
+                        src="Assets/Cityshuttle/CS-Logo.jpg" 
+                        alt="City Shuttle Logo" 
+                        class="max-h-12 w-auto object-contain transition-transform group-hover:scale-105"
+                        onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'h-12 w-12 rounded-lg bg-amber-600 text-white font-black flex items-center justify-center text-sm\'>CSS</div>';"
+                    >
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-base text-slate-900">City Star Shuttle Ltd</h3>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">High-frequency urban shuttle service serving metropolitan commuters across major routes.</p>
+                </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-400">CBD Hub:</span>
+                <span class="font-extrabold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md">Ambassadeur / BS/Odeon/ Kencom</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- ABOK NEWSROOM (SLEEK CAROUSEL VERSION)     -->
+<!-- ========================================== -->
+<section id="newsroom" class="py-8 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-abokGold">
+                    Updates & Media
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-abokNavy mt-1">
+                    ABOK Newsroom
+                </h2>
+            </div>
+            <span class="text-xs font-bold text-slate-500">
+                Engagements & Industry Partnerships
+            </span>
+        </div>
+
+        <!-- Compact Split Carousel Card -->
+        <article class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm grid lg:grid-cols-12">
+
+            <!-- Left Column: Interactive 6-Image Carousel -->
+            <div id="newsroomCarousel" class="lg:col-span-6 relative min-h-[300px] sm:min-h-[380px] bg-abokNavy overflow-hidden group">
+
+                <!-- Slide 1 -->
+                <div class="news-slide absolute inset-0 transition-opacity duration-500" style="opacity: 1; z-index: 10;">
+                    <img src="Assets/AMACO - IMG_5442 2.jpg" alt="ABOK & AMACO Insurance leadership" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-bold">IMAGE 01</div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="news-slide absolute inset-0 transition-opacity duration-500" style="opacity: 0; z-index: 0;">
+                    <img src="Assets/AMACO - IMG_5451 2.jpg" alt="Insurance education plenary session" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-bold">IMAGE 02</div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="news-slide absolute inset-0 transition-opacity duration-500" style="opacity: 0; z-index: 0;">
+                    <img src="Assets/AMACO - IMG_5431.jpg" alt="Managers attending the session" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-bold">IMAGE 03</div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="news-slide absolute inset-0 transition-opacity duration-500" style="opacity: 0; z-index: 0;">
+                    <img src="Assets/AMACO - IMG_5436 2.jpg" alt="ABOK and AMACO representatives" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-bold">IMAGE 04</div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="news-slide absolute inset-0 transition-opacity duration-500" style="opacity: 0; z-index: 0;">
+                    <img src="Assets/AMACO - IMG_5428.jpg" alt="Insurance engagement highlights" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-bold">IMAGE 05</div>
+                </div>
+
+                <!-- Slide 6 -->
+                <div class="news-slide absolute inset-0 transition-opacity duration-500" style="opacity: 0; z-index: 0;">
+                    <img src="Assets/AMACO - IMG_5454.jpg" alt="Participating fleet managers" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    <div class="w-full h-full flex items-center justify-center text-slate-400 text-xs font-bold">IMAGE 06</div>
+                </div>
+
+                <!-- Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-abokNavy/80 via-transparent to-transparent z-20 pointer-events-none"></div>
+
+                <!-- Top Badge -->
+                <span class="absolute top-4 left-4 z-20 bg-abokGold text-abokNavy text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                    Featured Story
+                </span>
+
+                <!-- Prev / Next Arrows -->
+                <button onclick="moveNewsSlide(-1)" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-abokNavy/70 hover:bg-abokBlue text-white flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition cursor-pointer">
+                    ‹
+                </button>
+                <button onclick="moveNewsSlide(1)" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-abokNavy/70 hover:bg-abokBlue text-white flex items-center justify-center text-sm opacity-0 group-hover:opacity-100 transition cursor-pointer">
+                    ›
+                </button>
+
+                <!-- Slide Indicators & Counter -->
+                <div class="absolute bottom-4 left-5 right-5 z-20 flex items-center justify-between">
+                    <div class="flex gap-1.5" id="newsDots">
+                        <button onclick="setNewsSlide(0)" class="w-2.5 h-2.5 rounded-full bg-abokGold transition-all cursor-pointer"></button>
+                        <button onclick="setNewsSlide(1)" class="w-2.5 h-2.5 rounded-full bg-white/50 transition-all cursor-pointer"></button>
+                        <button onclick="setNewsSlide(2)" class="w-2.5 h-2.5 rounded-full bg-white/50 transition-all cursor-pointer"></button>
+                        <button onclick="setNewsSlide(3)" class="w-2.5 h-2.5 rounded-full bg-white/50 transition-all cursor-pointer"></button>
+                        <button onclick="setNewsSlide(4)" class="w-2.5 h-2.5 rounded-full bg-white/50 transition-all cursor-pointer"></button>
+                        <button onclick="setNewsSlide(5)" class="w-2.5 h-2.5 rounded-full bg-white/50 transition-all cursor-pointer"></button>
+                    </div>
+                    <span id="newsSlideCounter" class="text-[11px] font-bold text-white/90 bg-abokNavy/70 px-2.5 py-0.5 rounded-full">
+                        1 / 6
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right Column: Clean Editorial Write-Up -->
+            <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="font-extrabold text-abokGreen uppercase tracking-wider">
+                            Stakeholder Engagement
+                        </span>
+                        <span class="text-slate-300">•</span>
+                        <time class="text-slate-500 font-medium">5 September 2026</time>
+                    </div>
+
+                    <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-abokNavy leading-snug">
+                        Building Insurance Knowledge Across the Public Transport Sector
+                    </h3>
+
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ABOK, in partnership with <strong>AMACO Insurance</strong>, convened an insurance education and engagement session bringing together operations managers from four public transport companies.
+                    </p>
+
+                    <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">
+                        The forum focused on strengthening underwriting literacy, improving claims resolution, and fostering direct dialogue between commuter bus operators and insurance specialists.
+                    </p>
+                </div>
+
+                <!-- Minimal Partner Footer -->
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-slate-400">In Collaboration With</span>
+                        <span class="font-extrabold text-abokBlue text-sm">AMACO Insurance</span>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-full bg-slate-100 text-abokNavy font-bold">
+                        4 Member Companies
+                    </span>
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+<!-- ========================================== -->
+<!-- COMPACT CAROUSEL SCRIPT                    -->
+<!-- ========================================== -->
+<script>
+    let currentNewsIdx = 0;
+    const newsSlides = document.querySelectorAll('#newsroomCarousel .news-slide');
+    const newsDots = document.querySelectorAll('#newsDots button');
+    const newsCounter = document.getElementById('newsSlideCounter');
+
+    function setNewsSlide(index) {
+        if (!newsSlides.length) return;
+        currentNewsIdx = (index + newsSlides.length) % newsSlides.length;
+
+        newsSlides.forEach((slide, i) => {
+            slide.style.opacity = i === currentNewsIdx ? '1' : '0';
+            slide.style.zIndex = i === currentNewsIdx ? '10' : '0';
+        });
+
+        newsDots.forEach((dot, i) => {
+            dot.className = i === currentNewsIdx
+                ? 'w-5 h-2.5 rounded-full bg-abokGold transition-all cursor-pointer'
+                : 'w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all cursor-pointer';
+        });
+
+        if (newsCounter) {
+            newsCounter.textContent = `${currentNewsIdx + 1} / ${newsSlides.length}`;
+        }
+    }
+
+    function moveNewsSlide(step) {
+        setNewsSlide(currentNewsIdx + step);
+    }
+
+    // Auto-advance every 4.5s (pauses on hover)
+    let newsTimer = setInterval(() => moveNewsSlide(1), 4500);
+    const newsBox = document.getElementById('newsroomCarousel');
+    if (newsBox) {
+        newsBox.addEventListener('mouseenter', () => clearInterval(newsTimer));
+        newsBox.addEventListener('mouseleave', () => {
+            clearInterval(newsTimer);
+            newsTimer = setInterval(() => moveNewsSlide(1), 4500);
+        });
+    }
+</script>
+           <!-- Call To Action -->
+<div class="bg-gradient-to-br from-purple-950 via-slate-900 to-fuchsia-950 text-white py-16 lg:py-20 my-12 rounded-3xl mx-4 sm:mx-6 lg:mx-auto max-w-7xl relative overflow-hidden shadow-2xl border border-purple-800/40">
+    
+    <!-- Decorative Brand Glow Accents (Green, Purple, & Yellow from Logo) -->
+    <div class="absolute -top-24 -right-24 w-80 h-80 bg-fuchsia-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-8">
+        
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 text-xs font-black uppercase tracking-widest backdrop-blur-md">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span> Open Membership & Strategic Partnerships
+        </div>
+
+        <!-- Headline & Paragraph -->
+        <div class="space-y-4">
+            <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+                Interested in Joining or Partnering with ABOK?
+            </h2>
+            <p class="text-purple-100/90 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                Whether you are a public transport Sacco, a high-capacity bus company, a fleet investor, or a corporate partner—join our unified platform shaping the future of mass commuter transport in Kenya.
+            </p>
+        </div>
+
+        <!-- Multi-Color Zebra Accent Line inspired by the Logo -->
+        <div class="flex justify-center items-center gap-2 max-w-xs mx-auto py-1">
+            <div class="h-1.5 w-8 bg-emerald-500 rounded-full"></div>
+            <div class="h-1.5 w-8 bg-blue-500 rounded-full"></div>
+            <div class="h-1.5 w-8 bg-amber-400 rounded-full"></div>
+            <div class="h-1.5 w-8 bg-purple-500 rounded-full"></div>
+        </div>
+
+        <!-- Eligible Categories Badges -->
+        <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/10 text-purple-100 hover:border-purple-400/50 transition">
+                🚌 Matatu & Bus Saccos
+            </span>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/10 text-purple-100 hover:border-purple-400/50 transition">
+                🏢 Transport Companies
+            </span>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/10 text-purple-100 hover:border-purple-400/50 transition">
+                💼 Fleet Investors
+            </span>
+            <span class="text-xs font-bold px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/10 text-purple-100 hover:border-purple-400/50 transition">
+                🏛️ Policy & Tech Partners
+            </span>
+        </div>
+
+        <!-- Call-to-Action Buttons -->
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+            <!-- Primary Purple Action Button -->
+            <button onclick="showPage('contact')" class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all duration-300 shadow-xl shadow-purple-950/50 hover:scale-105 active:scale-95">
+                Contact Secretariat Today
+            </button>
+            <!-- Secondary Gold/Yellow Accent Outline Button -->
+             <button onclick="showPage('contact')" class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all duration-300 shadow-xl shadow-purple-950/50 hover:scale-105 active:scale-95">
+                Membership Requirements
+            </button>
+        </div>
+    </div>
+</div>
+ </section>
+
+
+<!-- 2. ABOUT PAGE SECTION -->
+<!-- ========================================== -->
+<!-- 2. ABOUT PAGE SECTION (Comprehensive Storytelling Layout) -->
+<!-- ========================================================= -->
+<section id="page-about" class="page-view hidden py-12 space-y-16 sm:space-y-1s4">
+
+    <!-- ========================================== -->
+    <!-- HERO BANNER -->
+    <!-- ========================================== -->
+    <div class="relative bg-gradient-to-br from-slate-950 via-purple-950 to-slate-900 text-white rounded-3xl mx-4 sm:mx-6 lg:mx-auto max-w-7xl overflow-hidden shadow-2xl border border-purple-800/30">
+        <div class="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-overlay" style="background-image: url('Assets/Kbs/entering abus.jpg');"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-6 py-20 text-center space-y-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 text-xs font-black uppercase tracking-widest backdrop-blur-md">
+                Institutional Profile & Governance
+            </span>
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                About the Association of Bus Operators Kenya
+            </h1>
+            <p class="text-purple-100/90 text-base sm:text-lg max-w-3xl mx-auto font-normal leading-relaxed">
+                Representing Kenya's organized bus operators through advocacy, collaboration, innovation, and professional public transport leadership.
+            </p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 space-y-20">
+
+        <!-- ========================================== -->
+        <!-- 1. WHO WE ARE -->
+        <!-- ========================================== -->
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <span class="text-xs font-black uppercase tracking-widest text-purple-600">1. Who We Are</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
+                    The Unified Voice of Organized Public Transit in Kenya
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    The Association of Bus Operators Kenya (ABOK) is the umbrella organization representing organized bus operators across Kenya. Established to promote professionalism, collaboration, and sustainable public transport, ABOK serves as the unified voice of its members in engaging government, regulators, development partners, and the public.
+                </p>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Through structured advocacy, capacity building, and strategic public-private partnerships, the Association works to strengthen Kenya's public transport industry while continuously improving safety, route efficiency, and service delivery for millions of daily commuters.
+                </p>
+            </div>
+            <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-purple-950 text-white p-8 rounded-3xl shadow-xl space-y-4 border border-purple-800/40">
+                <h3 class="font-heading text-xl font-bold text-amber-400">Institutional Snapshot</h3>
+                <ul class="space-y-3 text-sm text-slate-300">
+                    <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> <strong>Legal Status:</strong> Duly Registered Transit Association</li>
+                    <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-blue-400"></span> <strong>Primary Jurisdiction:</strong> Nairobi Metropolitan Area & Intercity Arterials</li>
+                    <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-amber-400"></span> <strong>Regulatory Engagement:</strong> NTSA, NaMATA, MoRT</li>
+                    <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-purple-400"></span> <strong>Operational Model:</strong> Corporate Franchise & Sacco Consolidations</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+
+<!-- ABOK: OUR JOURNEY -->
+<section id="our-journey" class="py-12 lg:py-10 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Heading -->
+        <div class="max-w-2xl mb-9">
+            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-abokGold">
+                Our History & Institutional Growth
+            </span>
+            <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-abokNavy mt-2">
+                The Journey of ABOK
+            </h2>
+            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                From independently established transport companies to a unified
+                voice for bus operators in Kenya. ABOK's journey reflects the
+                value of collective representation and industry collaboration.
+            </p>
+        </div>
+
+        <!-- Historical Context -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-7 mb-8">
+            <div class="flex flex-col sm:flex-row gap-4 sm:items-center">
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-abokNavy flex items-center justify-center text-abokGold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            d="M17 20h5v-2a4 4 0 0 0-5-3.87M9 20H2v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2H9zm0-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8-6a4 4 0 0 1 0 8"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-abokNavy text-base">
+                        Before the Association
+                    </h3>
+                    <p class="text-sm text-slate-500 leading-relaxed mt-1">
+                        ABOK's founding member companies existed and operated independently
+                        before the association was established. Each company had its own
+                        operational history, management and contribution to public transport.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="relative">
+
+            <!-- Desktop connecting line -->
+            <div class="hidden md:block absolute top-5 left-[12%] right-[12%] h-[2px] bg-slate-200"></div>
+
+            <div class="grid md:grid-cols-3 gap-7 md:gap-6">
+
+                <!-- STAGE 1 -->
+                <div class="relative">
+                    <div class="hidden md:flex w-10 h-10 rounded-full bg-slate-100 border-4 border-white shadow-sm items-center justify-center mx-auto relative z-10">
+                        <span class="w-2.5 h-2.5 rounded-full bg-abokNavy"></span>
+                    </div>
+
+                    <div class="md:mt-5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                            Stage 01
+                        </span>
+                        <h3 class="font-heading text-lg font-bold text-abokNavy mt-1">
+                            Independent Beginnings
+                        </h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mt-2">
+                            The member companies established their individual operations,
+                            building their businesses and serving passengers across
+                            Kenya's public transport sector.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STAGE 2 -->
+                <div class="relative">
+                    <div class="hidden md:flex w-10 h-10 rounded-full bg-slate-100 border-4 border-white shadow-sm items-center justify-center mx-auto relative z-10">
+                        <span class="w-2.5 h-2.5 rounded-full bg-abokGreen"></span>
+                    </div>
+
+                    <div class="md:mt-5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-abokGreen">
+                            Stage 02
+                        </span>
+                        <h3 class="font-heading text-lg font-bold text-abokNavy mt-1">
+                            Collective Organisation
+                        </h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mt-2">
+                            Bus operators came together around the need for collective
+                            representation, a common platform for engagement and
+                            stronger advocacy for the industry.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STAGE 3 -->
+                <div class="relative">
+                    <div class="hidden md:flex w-10 h-10 rounded-full bg-abokGold border-4 border-white shadow-sm items-center justify-center mx-auto relative z-10">
+                        <span class="w-2.5 h-2.5 rounded-full bg-abokNavy"></span>
+                    </div>
+
+                    <div class="md:mt-5 bg-abokNavy rounded-2xl p-5 sm:p-6 text-white shadow-lg">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-abokGold">
+                            03 March 2017
+                        </span>
+                        <h3 class="font-heading text-xl font-extrabold mt-2">
+                            ABOK Is Registered
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mt-2">
+                            The Association of Bus Operators of Kenya was formally
+                            registered, establishing its institutional identity as
+                            a representative body for its members.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-white/15">
+                            <span class="text-xs font-bold text-abokGold uppercase tracking-wider">
+                                An institutional milestone
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Continuing Journey -->
+        <div class="mt-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100 pt-6">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-abokGold">
+                    2017 – Present
+                </span>
+                <h3 class="font-heading text-lg font-bold text-abokNavy mt-1">
+                    Advancing Collective Representation
+                </h3>
+                <p class="text-sm text-slate-500 mt-1 max-w-2xl">
+                    Through stakeholder engagement, partnerships, industry advocacy
+                    and collaboration, ABOK continues to champion the interests
+                    and development of its member companies.
+                </p>
+            </div>
+
+            <div class="shrink-0 text-sm font-extrabold text-abokNavy border border-slate-200 rounded-xl px-5 py-3">
+                One Voice. Stronger Industry.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <!-- ========================================== -->
+        <!-- 3. VISION, MISSION & CORE VALUES -->
+        <!-- ========================================== -->
+        <div class="space-y-4">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs font-black uppercase tracking-widest text-blue-600">3. Vision, Mission & Core Values</span>
+                <h2 class="font-heading text-3xl font-extrabold text-slate-900">Driven by Purpose & Guiding Principles</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Vision Card -->
+                <div class="bg-gradient-to-br from-purple-900 to-slate-950 text-white p-8 rounded-3xl shadow-xl space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-purple-300">Future Direction</span>
+                    <h3 class="font-heading text-2xl font-bold">Our Vision</h3>
+                    <p class="text-purple-100 text-base leading-relaxed">
+                        To deliver a cost-effective public transport system that contributes to economic growth, road safety, and environmental sustainability across Eastern Africa.
+                    </p>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-950 text-white p-8 rounded-3xl shadow-xl space-y-4 border border-slate-800">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Core Purpose</span>
+                    <h3 class="font-heading text-2xl font-bold">Our Mission</h3>
+                    <ul class="space-y-2 text-slate-300 text-sm">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Professionalize public bus operations through corporate franchise models.</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Conduct continuous driver training and enforce strict safety standards.</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Advocate for policy reforms, BRT integration, and infrastructure support.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Core Values Pill Grid -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm space-y-6">
+                <h3 class="font-heading text-xl font-bold text-slate-900 text-center">Our Core Values</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-center">
+                    <span class="p-3 rounded-xl bg-purple-50 text-purple-900 font-bold text-xs">Integrity</span>
+                    <span class="p-3 rounded-xl bg-blue-50 text-blue-900 font-bold text-xs">Professionalism</span>
+                    <span class="p-3 rounded-xl bg-emerald-50 text-emerald-900 font-bold text-xs">Safety</span>
+                    <span class="p-3 rounded-xl bg-amber-50 text-amber-900 font-bold text-xs">Collaboration</span>
+                    <span class="p-3 rounded-xl bg-slate-100 text-slate-900 font-bold text-xs">Accountability</span>
+                    <span class="p-3 rounded-xl bg-indigo-50 text-indigo-900 font-bold text-xs">Innovation</span>
+                    <span class="p-3 rounded-xl bg-teal-50 text-teal-900 font-bold text-xs">Sustainability</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 4. WHAT WE DO -->
+        <!-- ========================================== -->
+        <div class="space-y-4">
+            <div class="text-center max-w-2xl mx-auto space-y-1">
+                <span class="text-xs font-black uppercase tracking-widest text-purple-600">4. What We Do</span>
+                <h2 class="font-heading text-3xl font-extrabold text-slate-900">Key Pillars of Secretariat Operations</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl">🚍</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Industry Representation</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Unifying member bus companies to present a strong, consolidated voice in public transport policy formulation.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl">🏛</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Policy Advocacy</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Engaging Ministry of Transport, NTSA, and County Governments on fare structures, route licensing, and BRT plans.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">📚</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Capacity Building</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Conducting ongoing technical workshops, financial literacy programs, and managerial training for fleet executives.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl">🛡</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Road Safety Promotion</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Enforcing speed limiter compliance, mandatory crew defensive driving certifications, and routine vehicle health checks.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">🤝</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Stakeholder Engagement</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Building partnerships with commuter advocacy groups, vehicle manufacturers, insurers, and financial institutions.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl">🌍</div>
+                    <h3 class="font-heading font-bold text-lg text-slate-900">Sustainable Mobility</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Championing transition to clean energy bus fleets, low-emission urban corridors, and high-capacity traffic management.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 5. OUR IMPACT (METRICS) -->
+        <!-- ========================================== -->
+<div class="max-w-5xl mx-auto bg-slate-950 text-white p-5 sm:p-7 lg:p-8 rounded-2xl shadow-xl space-y-5">
+    <div class="text-center space-y-1">
+        <span class="text-[10px] font-black uppercase tracking-widest text-abokGreen">
+            5. Our Impact</span>
+        <h2 class="font-heading text-xl sm:text-2xl font-extrabold">
+            Measuring Sector Leadership</h2>
+    </div>
+    <div class="grid grid-cols-3 gap-2 sm:gap-5 divide-x divide-slate-700 text-center">
+        <div class="px-1 space-y-1">
+            <p class="font-heading text-xl sm:text-3xl lg:text-4xl font-black text-abokGold">
+                1,150+</p>
+            <p class="text-[9px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide leading-tight">
+                High-Capacity Buses</p>
+        </div>
+        <div class="px-1 space-y-1">
+            <p class="font-heading text-xl sm:text-3xl lg:text-4xl font-black text-abokGreen">
+                517,000+ </p>
+            <p class="text-[9px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide leading-tight">
+                Daily Passengers </p>
+        </div>
+        <div class="px-1 space-y-1">
+            <p class="font-heading text-xl sm:text-3xl lg:text-4xl font-black text-white">
+                4,600+ </p>
+            <p class="text-[9px] sm:text-xs font-bold text-slate-400 uppercase tracking-wide leading-tight">
+                Direct Jobs Supported </p>
+        </div>
+    </div>
+</div>
+        <!-- ========================================== -->
+        <!-- 6. OUR MEMBERS -->
+        <!-- ========================================== -->
+        <div class="bg-white p-10 rounded-3xl border border-slate-200/90 shadow-sm space-y-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                <div class="space-y-2">
+                    <span class="text-xs font-black uppercase tracking-widest text-purple-600">6. Our Members</span>
+                    <h2 class="font-heading text-3xl font-extrabold text-slate-900">Founding Member Companies</h2>
+                    <p class="text-slate-600 text-sm">Organized bus operators pioneering high-capacity transit standards.</p>
+                </div>
+                <button onclick="showPage('members')" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider transition">
+                    View Full Directory →
+                </button>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-heading font-bold text-slate-900 text-base">Kenya Bus Service (KBS)</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Pioneer operator running major urban corridors from Kencom CBD hub.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-heading font-bold text-slate-900 text-base">Express Connections (Double M)</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">High-standard customer service fleet connecting Eastlands & Kenyatta Hoapital.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-heading font-bold text-slate-900 text-base">City Hopper Ltd (Citi Hoppa)</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Extensive metropolitan feeder network serving  Kenyatta Hoapital, southern & northern suburbs.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <h3 class="font-heading font-bold text-slate-900 text-base">City Star Shuttle Ltd</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Reliable commuter routes connecting Ambassad0r CBD terminal to suburban hubs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 7. LEADERSHIP -->
+        <!-- ========================================== -->
+         <!-- ========================================== -->
+<!-- 7. EXECUTIVE LEADERSHIP -->
+<!-- ========================================== -->
+<div class="space-y-2">
+    <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs font-black uppercase tracking-widest text-purple-600">7. Executive Leadership</span>
+        <h2 class="font-heading text-3xl font-extrabold text-slate-900">Guided by Experienced Industry Leaders</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Chairman -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 text-center space-y-3 hover:shadow-md transition">
+            <div class="w-20 h-20 rounded-full bg-purple-100 text-purple-700 border border-purple-200 mx-auto flex items-center justify-center font-black text-xl">EM</div>
+            <div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Edwins Mukabanah</h3>
+                <p class="text-xs text-purple-600 font-semibold mt-0.5">Chairman</p>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed">Public Transport Expert with 33+ years of experience; UITP Ambassador & former NTSA Director.</p>
+            </div>
+        </div>
+
+        <!-- Vice Chairman -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 text-center space-y-3 hover:shadow-md transition">
+            <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 mx-auto flex items-center justify-center font-black text-xl">MK</div>
+            <div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Mr. Michael Kanyago</h3>
+                <p class="text-xs text-emerald-600 font-semibold mt-0.5">Vice Chairman</p>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed">Director at Express Connections Ltd; specialist in body building, PSV fleet operations, and sector reform.</p>
+            </div>
+        </div>
+
+        <!-- Secretary -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 text-center space-y-3 hover:shadow-md transition">
+            <div class="w-20 h-20 rounded-full bg-blue-100 text-blue-700 border border-blue-200 mx-auto flex items-center justify-center font-black text-xl">GW</div>
+            <div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Mr. Githaiga Weru</h3>
+                <p class="text-xs text-blue-600 font-semibold mt-0.5">Secretary</p>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed">Operations Director for City Hopper Limited, steering urban corridor logistics and operator governance.</p>
+            </div>
+        </div>
+
+        <!-- Treasurer -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/90 text-center space-y-3 hover:shadow-md transition">
+            <div class="w-20 h-20 rounded-full bg-amber-100 text-amber-700 border border-amber-200 mx-auto flex items-center justify-center font-black text-xl">SK</div>
+            <div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Mr. Samuel Kamau</h3>
+                <p class="text-xs text-amber-600 font-semibold mt-0.5">Treasurer</p>
+                <p class="text-xs text-slate-500 mt-2 leading-relaxed">Director of City Star Shuttle Services, overseeing fiscal policy, budget alignment, and group investments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+ 
+
+        <!-- ========================================== -->
+        <!-- 8. GOVERNANCE -->
+        <!-- ========================================== -->
+        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/90 shadow-sm space-y-6">
+            <div class="space-y-2">
+                <span class="text-xs font-black uppercase tracking-widest text-emerald-600">8. Institutional Governance</span>
+                <h2 class="font-heading text-3xl font-extrabold text-slate-900">Accountability & Operational Framework</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm text-slate-600">
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-900 text-base">Executive Committee</h3>
+                    <p class="leading-relaxed text-xs">Elected board members representing member companies convene bi-weekly to review sector compliance, policy filings, and operational welfare.</p>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-900 text-base">Decision-Making Process</h3>
+                    <p class="leading-relaxed text-xs">All policy resolutions and regulatory submissions undergo democratic voting during General Assembly meetings to ensure equal operator representation.</p>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-900 text-base">Member Accountability</h3>
+                    <p class="leading-relaxed text-xs">Member fleets adhere to a strict Code of Conduct governing vehicle safety, driver vetting, fair competition, and passenger rights.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 9. STRATEGIC PRIORITIES -->
+        <!-- ========================================== -->
+        <div class="space-y-2">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs font-black uppercase tracking-widest text-purple-600">9. Strategic Priorities</span>
+                <h2 class="font-heading text-3xl font-extrabold text-slate-900">Focus Areas for Transport Modernization</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2">
+                    <div class="text-purple-600 font-bold text-lg">01. Standardizing Fleet Safety</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Harmonizing bus inspection criteria, speed governors, and telematics integration across all operator fleets.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2">
+                    <div class="text-purple-600 font-bold text-lg">02. Road Safety & Driver Welfare</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Establishing structured shift limits, regular medical evaluations, and refresher training for bus crews.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2">
+                    <div class="text-purple-600 font-bold text-lg">03. Regulatory & Policy Reform</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Advocating for long-term route licensing stability, fair taxation, and dedicated public transit lanes.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2">
+                    <div class="text-purple-600 font-bold text-lg">04. Digital Transit Transformation</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Deploying unified cashless fare collection systems and commuter mobile route notification platforms.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2">
+                    <div class="text-purple-600 font-bold text-lg">05. Membership & Sacco Growth</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Assisting emerging commuter Saccos to transition into structured corporate bus franchises.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2">
+                    <div class="text-purple-600 font-bold text-lg">06. Green Mobility & E-Buses</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Partnering with EV manufacturers to trial and roll out high-capacity electric buses across major Nairobi routes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 10. PARTNERSHIPS -->
+        <!-- ========================================== -->
+        <div class="bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200/90 space-y-6">
+            <div class="text-center max-w-xl mx-auto space-y-2">
+                <span class="text-xs font-black uppercase tracking-widest text-blue-600">10. Strategic Partnerships</span>
+                <h2 class="font-heading text-2xl font-extrabold text-slate-900">Collaborating Across the Mobility Ecosystem</h2>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">National Transport & Safety Authority (NTSA)</span>
+                <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">Nairobi Metropolitan Area Transport Authority (NaMATA)</span>
+                <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">Ministry of Roads & Transport</span>
+                <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">Nairobi City County Government</span>
+                <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 shadow-xs">Development & Urban Mobility Partners</span>
+            </div>
+        </div>
+
+<!-- 11. CHAIRMAN'S MESSAGE & PROFILE -->
+<!-- ========================================== -->
+<div class="bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 text-white p-8 sm:p-12 rounded-3xl shadow-xl border border-purple-800/40 grid lg:grid-cols-12 gap-8 items-center">
+    
+    <!-- Left Column: Chairman Identity -->
+    <div class="lg:col-span-4 text-center space-y-3 border-b lg:border-b-0 lg:border-r border-purple-800/50 pb-6 lg:pb-0 lg:pr-6">
+        <div class="relative mx-auto w-28 h-28 sm:w-32 sm:h-32">
+        <img src="Assets/Kbs/IMAGE-1-1-scaled- md.webp" alt="Edwins Mukabanah - Chairman ABOK" class="w-full h-full rounded-full object-cover border-2 border-purple-400 shadow-xl">
+    </div>
+        <div>
+            <h3 class="font-heading font-bold text-xl text-white">Edwins Mukabanah</h3>
+            <p class="text-xs text-amber-400 font-bold uppercase tracking-wider mt-1">Chairman, ABOK</p>
+            <p class="text-xs text-purple-300 mt-1">Public Transport Expert & UITP Ambassador</p>
+        </div>
+    </div>
+
+    <!-- Right Column: Professional Profile & Strategic Vision -->
+    <div class="lg:col-span-8 space-y-4">
+        <span class="text-xs font-black uppercase tracking-widest text-emerald-400">11. Chairman's Message</span>
+        <h2 class="font-heading text-2xl sm:text-3xl font-bold leading-tight">
+            Transforming Paratransit into Modern Mass Transit Systems
+        </h2>
+        
+        <p class="text-slate-300 text-sm leading-relaxed">
+            With over 33 years of proficient hands-on experience in public bus transport planning, operations, and management across both inter-city and urban systems, Edwins Mukabanah brings sound leadership to ABOK. Having served with United Transport Overseas Services in Kenya and Stagecoach in the UK, his passion remains focused on pursuing reforms that integrate and transform paratransit modes into modern mass public transport systems.
+        </p>
+
+        <p class="text-slate-300 text-sm leading-relaxed italic border-l-2 border-purple-500 pl-4 py-1 bg-purple-950/40 rounded-r-lg">
+            "Our objective at ABOK is to align structured bus operations with modern safety standards, public-private partnerships, and regulatory excellence—ensuring a dignified, efficient, and sustainable transit experience for all Kenyans."
+        </p>
+
+        <div class="pt-2 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-purple-900/60 border border-purple-700/50 text-[11px] font-medium text-purple-200">Former Director, NTSA</span>
+            <span class="px-3 py-1 rounded-full bg-purple-900/60 border border-purple-700/50 text-[11px] font-medium text-purple-200">Past Chairman, KEPSA Transport Board</span>
+            <span class="px-3 py-1 rounded-full bg-purple-900/60 border border-purple-700/50 text-[11px] font-medium text-purple-200">UITP Ambassador</span>
+        </div>
+    </div>
+
+</div>
+
+        <!-- ========================================== -->
+        <!-- 12. CALL TO ACTION -->
+        <!-- ========================================== -->
+        <div class="bg-gradient-to-r from-purple-900 via-slate-900 to-purple-950 text-white p-10 sm:p-14 rounded-3xl text-center space-y-6 shadow-2xl border border-purple-800/40">
+            <span class="text-xs font-black uppercase tracking-widest text-emerald-400">12. Join Us</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-black">Join Kenya's Leading Bus Operators</h2>
+            <p class="text-purple-100 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                Together, we are shaping a safer, more efficient, and more sustainable public transport system for Kenya.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+                <button onclick="showPage('contact')" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition shadow-lg">
+                    Become a Member
+                </button>
+                <button onclick="showPage('contact')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition">
+                    Contact Secretariat
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <!-- ========================================== -->
+        <!-- 3. MEMBERS PAGE SECTION                    -->
+        <!-- ========================================== -->
+ <!-- ========================================== -->
+<!-- MEMBERS PAGE SECTION (#page-members)       -->
+<!-- ========================================== -->
+<section id="page-members" class="page-view hidden py-12 space-y-16">
+
+    <!-- 1. HERO SECTION -->
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+        <span class="text-xs font-black uppercase tracking-widest text-purple-600">Our Network</span>
+        <h1 class="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900">Our Members</h1>
+        <p class="text-slate-600 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed">
+            ABOK brings together Kenya's leading organized bus operators, working collaboratively to provide safe, reliable, and sustainable public transport services.
+        </p>
+    </div>
+
+    <!-- 2. MEMBERSHIP OVERVIEW & QUICK STATISTICS -->
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="bg-gradient-to-br from-slate-950 via-purple-950 to-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-purple-800/30 space-y-10">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-xs font-black uppercase tracking-widest text-emerald-400">Membership Overview</span>
+                <h2 class="font-heading text-2xl sm:text-3xl font-extrabold">Driven by Professionalism & Mobility</h2>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    The Association of Bus Operators Kenya (ABOK) represents organized bus operators committed to professionalism, operational excellence, road safety, and sustainable urban mobility. Our members serve hundreds of thousands of passengers daily while contributing significantly to employment and economic development across Kenya.
+                </p>
+            </div>
+
+            <!-- Quick Statistics -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center divide-y sm:divide-y-0 sm:divide-x divide-slate-800/80">
+                <div class="pt-4 sm:pt-0 sm:pl-4 space-y-1">
+                    <p class="font-heading text-3xl sm:text-4xl font-black text-purple-400">4</p>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Founding Member Companies</p>
+                </div>
+                <div class="pt-4 sm:pt-0 sm:pl-4 space-y-1">
+                    <p class="font-heading text-3xl sm:text-4xl font-black text-emerald-400">1,150+</p>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Buses</p>
+                </div>
+                <div class="pt-4 sm:pt-0 sm:pl-4 space-y-1">
+                    <p class="font-heading text-3xl sm:text-4xl font-black text-amber-400">517,000+</p>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Daily Passengers</p>
+                </div>
+                <div class="pt-4 sm:pt-0 sm:pl-4 space-y-1">
+                    <p class="font-heading text-3xl sm:text-4xl font-black text-blue-400">4,600+</p>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Jobs Supported</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. FEATURED MEMBER COMPANIES -->
+    <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+            <span class="text-xs font-black uppercase tracking-widest text-purple-600">Established Leaders</span>
+            <h2 class="font-heading text-3xl font-extrabold text-slate-900">Featured Member Companies</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- Company 1: KBS -->
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-6 flex flex-col justify-between hover:shadow-md transition">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 p-2 flex items-center justify-center overflow-hidden">
+                            <img src="assets/images/logo-kbs.png" alt="KBS Logo" class="max-h-full max-w-full object-contain">
+                        </div>
+                        <span class="px-3 py-1 bg-purple-50 text-purple-700 border border-purple-200/60 rounded-full text-xs font-extrabold uppercase tracking-wider">Founding Member</span>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-2xl font-bold text-slate-900">Kenya Bus Service Management Ltd</h3>
+                        <p class="text-xs font-semibold text-purple-600 mt-0.5">Urban & Suburban Transit</p>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        One of Kenya's longest-serving organized bus operators. Operates modern urban bus services within Nairobi, focusing on reliable, safe, and customer-centered transport.
+                    </p>
+                    <div class="space-y-1 text-xs text-slate-500 pt-3 border-t border-slate-100">
+                        <p><strong>Areas of Operation:</strong> Nairobi Metropolitan & CBD Terminals</p>
+                        <p><strong>Key Services:</strong> Scheduled Passenger Transport, Franchise Operations</p>
+                    </div>
+                </div>
+                <button onclick="openMemberModal('kbs')" class="w-full py-3.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white font-extrabold text-xs uppercase tracking-wider transition">
+                    View Complete Profile
+                </button>
+            </div>
+
+            <!-- Company 2: Express Connections (Double M) -->
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-6 flex flex-col justify-between hover:shadow-md transition">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 p-2 flex items-center justify-center overflow-hidden">
+                            <img src="assets/images/logo-ecl.png" alt="Express Connections Logo" class="max-h-full max-w-full object-contain">
+                        </div>
+                        <span class="px-3 py-1 bg-purple-50 text-purple-700 border border-purple-200/60 rounded-full text-xs font-extrabold uppercase tracking-wider">Founding Member</span>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-2xl font-bold text-slate-900">Express Connections Ltd (Double M)</h3>
+                        <p class="text-xs font-semibold text-blue-600 mt-0.5">Double M Express Services</p>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Leading commuter bus operator serving Nairobi and surrounding regions. Known for fleet modernization, high safety standards, and dependable services.
+                    </p>
+                    <div class="space-y-1 text-xs text-slate-500 pt-3 border-t border-slate-100">
+                        <p><strong>Areas of Operation:</strong> Nairobi & Surrounding Regions</p>
+                        <p><strong>Key Services:</strong> Express Commuter Transit, Corporate Shuttles</p>
+                    </div>
+                </div>
+                <button onclick="openMemberModal('ecl')" class="w-full py-3.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white font-extrabold text-xs uppercase tracking-wider transition">
+                    View Complete Profile
+                </button>
+            </div>
+
+            <!-- Company 3: City Hopper Ltd -->
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-6 flex flex-col justify-between hover:shadow-md transition">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 p-2 flex items-center justify-center overflow-hidden">
+                            <img src="assets/images/logo-chl.png" alt="City Hopper Logo" class="max-h-full max-w-full object-contain">
+                        </div>
+                        <span class="px-3 py-1 bg-purple-50 text-purple-700 border border-purple-200/60 rounded-full text-xs font-extrabold uppercase tracking-wider">Founding Member</span>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-2xl font-bold text-slate-900">City Hopper Ltd</h3>
+                        <p class="text-xs font-semibold text-emerald-600 mt-0.5">Citi Hoppa Network</p>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Provides scheduled commuter transport within Nairobi. Committed to passenger safety, efficiency, crew discipline, and consistent service quality.
+                    </p>
+                    <div class="space-y-1 text-xs text-slate-500 pt-3 border-t border-slate-100">
+                        <p><strong>Areas of Operation:</strong> Metropolitan Commuter Corridors & NCBD</p>
+                        <p><strong>Key Services:</strong> Estate Feeder Routes, Scheduled Urban Transit</p>
+                    </div>
+                </div>
+                <button onclick="openMemberModal('chl')" class="w-full py-3.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white font-extrabold text-xs uppercase tracking-wider transition">
+                    View Complete Profile
+                </button>
+            </div>
+
+            <!-- Company 4: City Star Shuttle Ltd -->
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm space-y-6 flex flex-col justify-between hover:shadow-md transition">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 p-2 flex items-center justify-center overflow-hidden">
+                            <img src="assets/images/logo-css.png" alt="City Star Shuttle Logo" class="max-h-full max-w-full object-contain">
+                        </div>
+                        <span class="px-3 py-1 bg-purple-50 text-purple-700 border border-purple-200/60 rounded-full text-xs font-extrabold uppercase tracking-wider">Founding Member</span>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-2xl font-bold text-slate-900">City Star Shuttle Ltd</h3>
+                        <p class="text-xs font-semibold text-amber-600 mt-0.5">City Star Shuttle</p>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Professional urban transport operator serving key commuter corridors into the Nairobi Central Business District. Focused on operational excellence and customer satisfaction.
+                    </p>
+                    <div class="space-y-1 text-xs text-slate-500 pt-3 border-t border-slate-100">
+                        <p><strong>Areas of Operation:</strong> High-Density Commuter Routes</p>
+                        <p><strong>Key Services:</strong> Fast-Track Commuter Shuttles, Estate Connections</p>
+                    </div>
+                </div>
+                <button onclick="openMemberModal('css')" class="w-full py-3.5 rounded-xl bg-slate-100 hover:bg-purple-600 hover:text-white font-extrabold text-xs uppercase tracking-wider transition">
+                    View Complete Profile
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 4. MEMBERSHIP BENEFITS -->
+    <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+            <span class="text-xs font-black uppercase tracking-widest text-purple-600">Why Join ABOK</span>
+            <h2 class="font-heading text-3xl font-extrabold text-slate-900">Membership Benefits</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-3 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                    🛡️
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Industry Representation</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Unified representation before national transit regulators, county authorities, and national policy forums.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-3 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                    ⚖️
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Policy Advocacy</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Active participation in formulating urban transport policies, fare structures, and corridor planning.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-3 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                    🏛️
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Government Engagement</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Direct engagement with NTSA, state ministries, and municipal leadership on infrastructure and operator rights.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-3 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                    🚦
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Road Safety Initiatives</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Collaborative campaigns and standardized fleet safety protocols designed to lower transit incident rates.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-3 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                    📈
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Capacity Building</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Technical assistance, operational benchmarks, and modern fleet management models for members.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-3 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                    🤝
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Networking Opportunities</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Access to executive roundtables, international public transport assemblies, and regional forums.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-3 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                    🎓
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Training & Workshops</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Specialized training modules for fleet managers, crew members, and transport operations personnel.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 space-y-3 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg">
+                    📊
+                </div>
+                <h3 class="font-heading font-bold text-slate-900 text-base">Industry Research</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Exclusive access to sector studies, market intelligence, passenger mobility data, and technological trends.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. MEMBERSHIP CATEGORIES -->
+    <div class="max-w-7xl mx-auto px-6 space-y-6">
+        <div class="text-center space-y-2">
+            <span class="text-xs font-black uppercase tracking-widest text-purple-600">Structure & Eligibility</span>
+            <h2 class="font-heading text-3xl font-extrabold text-slate-900">Membership Categories</h2>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-slate-600">
+                    <thead class="bg-slate-900 text-white uppercase text-xs font-bold">
+                        <tr>
+                            <th scope="col" class="px-6 py-4">Category</th>
+                            <th scope="col" class="px-6 py-4">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">Full Membership</td>
+                            <td class="px-6 py-4">Licensed bus operators actively providing scheduled passenger transport services within Kenya.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">Associate Membership</td>
+                            <td class="px-6 py-4">Organizations supporting the public transport industry, such as bodybuilders, technology providers, fuel suppliers, and financial consultants.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">Affiliate Membership</td>
+                            <td class="px-6 py-4">Institutions, research bodies, and international transport partners collaborating with ABOK on transit initiatives.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. MEMBERSHIP PROCESS -->
+    <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+            <span class="text-xs font-black uppercase tracking-widest text-purple-600">Join Us</span>
+            <h2 class="font-heading text-3xl font-extrabold text-slate-900">Membership Application Process</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 relative space-y-3">
+                <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold text-sm flex items-center justify-center">1</span>
+                <h3 class="font-bold text-slate-900 text-base">Submit Application</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Fill out the official membership form accompanied by required company documentation.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 relative space-y-3">
+                <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold text-sm flex items-center justify-center">2</span>
+                <h3 class="font-bold text-slate-900 text-base">Secretariat Review</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">The ABOK Secretariat verifies fleet licensing, route compliance, and organizational credentials.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 relative space-y-3">
+                <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold text-sm flex items-center justify-center">3</span>
+                <h3 class="font-bold text-slate-900 text-base">Executive Approval</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">The Executive Committee evaluates and formally approves the membership entry.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/90 relative space-y-3">
+                <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-extrabold text-sm flex items-center justify-center">4</span>
+                <h3 class="font-bold text-slate-900 text-base">Certificate Issuance</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Receive your official ABOK Membership Certificate and gain full access to association benefits.</p>
+            </div>
+        </div>
+
+        <div class="text-center pt-2">
+            <a href="#download-form" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-purple-700 text-white font-bold text-xs uppercase tracking-wider transition">
+                📥 Download Membership Form (PDF)
+            </a>
+        </div>
+    </div>
+
+    <!-- 7. MEMBER TESTIMONIALS -->
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="bg-slate-100 rounded-3xl p-8 sm:p-12 border border-slate-200 text-center space-y-4">
+            <span class="text-xs font-black uppercase tracking-widest text-purple-600">Operator Voice</span>
+            <blockquote class="font-heading text-xl sm:text-2xl font-bold text-slate-900 italic max-w-3xl mx-auto leading-relaxed">
+                "ABOK has strengthened collaboration within the industry and provided a unified voice for organized bus operators."
+            </blockquote>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">— Executive Leadership Council, ABOK Member Operator</p>
+        </div>
+    </div>
+
+    <!-- 8. FREQUENTLY ASKED QUESTIONS -->
+    <div class="max-w-5xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+            <span class="text-xs font-black uppercase tracking-widest text-purple-600">Got Questions?</span>
+            <h2 class="font-heading text-3xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-4">
+            <details class="group bg-white rounded-2xl border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-slate-900 text-base">
+                    <span>Who can become an ABOK member?</span>
+                    <span class="ml-4 transition group-open:-rotate-180">🔻</span>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
+                    Any licensed PSV bus company or franchise operator committed to standardizing public transit, safety compliance, and organized service provision can apply.
+                </p>
+            </details>
+
+            <details class="group bg-white rounded-2xl border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-slate-900 text-base">
+                    <span>What are the basic membership requirements?</span>
+                    <span class="ml-4 transition group-open:-rotate-180">🔻</span>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
+                    Applicants must provide corporate registration documents, NTSA operator licenses, proof of route authorization, and agree to adhere to the ABOK Code of Conduct.
+                </p>
+            </details>
+
+            <details class="group bg-white rounded-2xl border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-slate-900 text-base">
+                    <span>How long does the application process take?</span>
+                    <span class="ml-4 transition group-open:-rotate-180">🔻</span>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
+                    The review and approval process typically takes between 14 to 21 business days from the date complete documentation is submitted to the Secretariat.
+                </p>
+            </details>
+
+            <details class="group bg-white rounded-2xl border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-slate-900 text-base">
+                    <span>Are membership fees charged annually?</span>
+                    <span class="ml-4 transition group-open:-rotate-180">🔻</span>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
+                    Yes. ABOK operates on an annual membership subscription model calibrated to category tiers and fleet scale to sustain advocacy initiatives and research operations.
+                </p>
+            </details>
+
+            <details class="group bg-white rounded-2xl border border-slate-200 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-slate-900 text-base">
+                    <span>Can bus operators from outside Nairobi join?</span>
+                    <span class="ml-4 transition group-open:-rotate-180">🔻</span>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3">
+                    Yes. While founding entities are rooted in NCBD corridor operations, ABOK is expanding to advocate for inter-city and regional bus transit companies across Kenya.
+                </p>
+            </details>
+        </div>
+    </div>
+
+    <!-- 9. CALL TO ACTION -->
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-2xl border border-purple-800/40">
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold max-w-2xl mx-auto">
+                Become Part of Kenya's Leading Bus Operators
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Join a growing network of professional bus operators working together to improve public transport, influence policy, and build a safer, more sustainable transport sector.
+            </p>
+           <div class="flex flex-wrap justify-center gap-4 pt-2">
+    <button onclick="showPage('contact')" class="px-8 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 font-extrabold text-xs uppercase tracking-wider text-white transition shadow-lg cursor-pointer">
+        Apply for Membership
+    </button>
+    <button onclick="showPage('contact')" class="px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 font-extrabold text-xs uppercase tracking-wider text-white border border-white/20 transition cursor-pointer">
+        Contact the Secretariat
+    </button>
+</div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- CONTACT PAGE SECTION (#page-contact)       -->
+<!-- ========================================== -->
+<section id="page-contact" class="page-view hidden py-12 space-y-12">
+
+    <!-- Section Header -->
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+        <span class="text-xs font-black uppercase tracking-widest text-purple-600">Communication Channel</span>
+        <h1 class="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900">Contact ABOK Secretariat</h1>
+        <p class="text-slate-600 max-w-xl mx-auto text-base">
+            Get in touch for corporate inquiries, advocacy support, policy partnerships, or membership details.
+        </p>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-8 items-start">
+        
+        <!-- Info Side -->
+        <div class="md:col-span-5 space-y-6">
+            <div class="bg-gradient-to-br from-slate-950 via-purple-950 to-slate-900 text-white p-8 sm:p-10 rounded-3xl space-y-8 shadow-xl border border-purple-800/30">
+                <div class="space-y-2">
+                    <span class="text-xs font-black uppercase tracking-widest text-emerald-400">Headquarters</span>
+                    <h2 class="font-heading text-2xl font-bold">Secretariat Office</h2>
+                </div>
+
+                <div class="space-y-6 text-sm text-slate-300">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-purple-900/50 border border-purple-700/50 flex items-center justify-center shrink-0 text-purple-300">
+                            📍
+                        </div>
+                        <div>
+                            <span class="block text-xs uppercase text-slate-400 font-bold">Location</span>
+                            <span class="text-white font-medium">Nairobi Central Business District (NCBD) & Metropolitan Region, Kenya</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-purple-900/50 border border-purple-700/50 flex items-center justify-center shrink-0 text-purple-300">
+                            ✉️
+                        </div>
+                        <div>
+                            <span class="block text-xs uppercase text-slate-400 font-bold">Email Inquiries</span>
+                            <a href="mailto:info@abok.co.ke" class="text-white font-medium hover:text-purple-300 transition">info@abok.co.ke</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-purple-900/50 border border-purple-700/50 flex items-center justify-center shrink-0 text-purple-300">
+                            📞
+                        </div>
+                        <div>
+                            <span class="block text-xs uppercase text-slate-400 font-bold">Telephone</span>
+                            <a href="tel:+254200000000" class="text-white font-medium hover:text-purple-300 transition">+254 (0) 20 000 0000</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-slate-800 space-y-2">
+                    <span class="block text-xs uppercase text-slate-400 font-bold">Operating Hours</span>
+                    <p class="text-xs text-slate-300">Monday – Friday: 8:00 AM – 5:00 PM (EAT)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="md:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/90 shadow-sm space-y-6">
+            <div class="space-y-1">
+                <h2 class="font-heading text-2xl font-bold text-slate-900">Send a Message</h2>
+                <p class="text-xs text-slate-500">Fill out the form below and the Secretariat will respond promptly.</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to the ABOK Secretariat.');" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-extrabold uppercase text-slate-600">Full Name</label>
+                        <input type="text" placeholder="e.g. John Doe" required class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-600 text-sm bg-slate-50 focus:bg-white transition">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-extrabold uppercase text-slate-600">Email Address</label>
+                        <input type="email" placeholder="john@company.com" required class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-600 text-sm bg-slate-50 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-extrabold uppercase text-slate-600">Organization / Company</label>
+                        <input type="text" placeholder="Transport Operator / Stakeholder" class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-600 text-sm bg-slate-50 focus:bg-white transition">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-extrabold uppercase text-slate-600">Inquiry Subject</label>
+                        <select class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-600 text-sm bg-slate-50 focus:bg-white transition">
+                            <option value="membership">Membership Application</option>
+                            <option value="advocacy">Policy & Advocacy</option>
+                            <option value="general">General Secretariat Inquiry</option>
+                            <option value="media">Media & Press</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-xs font-extrabold uppercase text-slate-600">Message</label>
+                    <textarea rows="4" placeholder="How can the ABOK Secretariat assist you?" required class="w-full px-4 py-3.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-600 text-sm bg-slate-50 focus:bg-white transition"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md cursor-pointer">
+                    Submit Inquiry
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+    </main>
+<!-- footer -->
+        <!-- MODERN ABOK CORPORATE FOOTER -->
+<footer class="bg-slate-950 text-white relative overflow-hidden pt-16 pb-12 border-t border-purple-900/30">
+    
+    <!-- Top Brand Accent Line (ABOK Logo Colors) -->
+    <div class="absolute top-0 inset-x-0 h-1.5 flex">
+        <div class="h-full w-1/4 bg-blue-600"></div>
+        <div class="h-full w-1/4 bg-emerald-500"></div>
+        <div class="h-full w-1/4 bg-amber-400"></div>
+        <div class="h-full w-1/4 bg-purple-600"></div>
+    </div>
+
+    <!-- Soft Ambient Glow Backgrounds -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-12 border-b border-slate-800/80">
+            
+            <!-- COLUMN 1: Brand & Identity (4 Cols) -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Logo Display -->
+                <div class="flex items-center gap-3">
+                    <img src="Assets/Abok_Final_Logo2-removebg-preview (1).png" alt="ABOK Logo" class="h-12 w-auto bg-white/90 p-1.5 rounded-xl shadow-md" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50?text=ABOK+Logo';">
+                </div>
+
+                <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+                    Association of Bus Operators Kenya (ABOK) coordinates registered high-capacity commuter operators to deliver structured, safe, and reliable transit across Nairobi and Kenya.
+                </p>
+
+                <!-- Pillar Stats Mini-Pills -->
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <span class="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                        1,150+ Fleet Buses
+                    </span>
+                    <span class="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        517K+ Daily Commuters
+                    </span>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: Quick Links (2 Cols) -->
+            <div class="lg:col-span-2 space-y-4">
+                <h3 class="text-xs font-black uppercase tracking-widest text-purple-400">Navigation</h3>
+                <ul class="space-y-2.5 text-sm font-medium">
+                    <li>
+                        <button onclick="showPage('home')" class="text-slate-300 hover:text-white hover:translate-x-1 transition-all flex items-center gap-2">
+                            <span class="text-xs text-purple-500">›</span> Home
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showPage('about')" class="text-slate-300 hover:text-white hover:translate-x-1 transition-all flex items-center gap-2">
+                            <span class="text-xs text-purple-500">›</span> About Secretariat
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showPage('members')" class="text-slate-300 hover:text-white hover:translate-x-1 transition-all flex items-center gap-2">
+                            <span class="text-xs text-purple-500">›</span> Member Operators
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showPage('advocacy')" class="text-slate-300 hover:text-white hover:translate-x-1 transition-all flex items-center gap-2">
+                            <span class="text-xs text-purple-500">›</span> Policy & Advocacy
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="showPage('contact')" class="text-slate-300 hover:text-white hover:translate-x-1 transition-all flex items-center gap-2">
+                            <span class="text-xs text-purple-500">›</span> Contact Secretariat
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- COLUMN 3: Operator Fleets (3 Cols) -->
+            <div class="lg:col-span-3 space-y-4">
+                <h3 class="text-xs font-black uppercase tracking-widest text-emerald-400">Founding Fleets</h3>
+                <ul class="space-y-2.5 text-sm font-medium text-slate-300">
+                    <li class="flex items-center justify-between border-b border-slate-800/50 pb-1.5">
+                        <span class="hover:text-white transition-colors">Kenya Bus Service (KBS)</span>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Kencom</span>
+                    </li>
+                    <li class="flex items-center justify-between border-b border-slate-800/50 pb-1.5">
+                        <span class="hover:text-white transition-colors">Express Connections (Double M)</span>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Commercial</span>
+                    </li>
+                    <li class="flex items-center justify-between border-b border-slate-800/50 pb-1.5">
+                        <span class="hover:text-white transition-colors">City Hopper Ltd (Citi Hoppa)</span>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Kencom</span>
+                    </li>
+                    <li class="flex items-center justify-between border-b border-slate-800/50 pb-1.5">
+                        <span class="hover:text-white transition-colors">City Star Shuttle Ltd</span>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase">Ambassadeur</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- COLUMN 4: Contact Secretariat (3 Cols) -->
+            <div class="lg:col-span-3 space-y-4">
+                <h3 class="text-xs font-black uppercase tracking-widest text-amber-400">Secretariat Office</h3>
+                
+                <div class="space-y-3 text-sm text-slate-300">
+                    <!-- Physical Address -->
+                    <div class="flex items-start gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-white">View Park Towers</p>
+                            <p class="text-xs text-slate-400">Utalii Lane, Nairobi CBD, Kenya</p>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <a href="tel:0750508385" class="flex items-center gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-900/40 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">Direct Hotline</p>
+                            <p class="font-bold text-white group-hover:text-emerald-400 transition-colors">0750508385</p>
+                        </div>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:abokkenya@gmail.com" class="flex items-center gap-3 group">
+                        <div class="w-8 h-8 rounded-lg bg-blue-900/40 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">Official Email</p>
+                            <p class="font-bold text-white group-hover:text-blue-400 transition-colors">abokkenya@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM FOOTER BAR -->
+        <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <p>© 2026 Association of Bus Operators Kenya (ABOK). All Rights Reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-300 transition-colors">Terms of Governance</a>
+                <a href="#" class="hover:text-slate-300 transition-colors">Operator Portal</a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+  <script>
+    function showPage(pageId) {
+        // 1. Hide all page sections (matches class="page-view")
+        const pages = document.querySelectorAll('.page-view');
+        pages.forEach(page => {
+            page.classList.add('hidden');
+        });
+
+        // 2. Show the selected page section (matches id="page-about", id="page-home", etc.)
+        const selectedPage = document.getElementById('page-' + pageId);
+        if (selectedPage) {
+            selectedPage.classList.remove('hidden');
+        } else {
+            console.error("Could not find section with ID: page-" + pageId);
+        }
+
+        // 3. Update active nav button state visually
+        const navButtons = document.querySelectorAll('.nav-btn');
+        navButtons.forEach(btn => {
+            if (btn.getAttribute('data-page') === pageId) {
+                btn.classList.add('text-abokGreen', 'active-nav');
+            } else {
+                btn.classList.remove('text-abokGreen', 'active-nav');
+            }
+        });
+
+        // 4. Scroll back to top smoothly
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
